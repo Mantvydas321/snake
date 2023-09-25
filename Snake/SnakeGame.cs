@@ -2,7 +2,6 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
-using System.CodeDom;
 using System.Collections.Generic;
 
 namespace Snake;
@@ -17,6 +16,8 @@ public class SnakeGame : Game
 	private int _segmentWidth;
 	private int _segmentHeight;
 
+	private SpriteFont font;
+	private int score = 0;
 	private GraphicsDeviceManager _graphics;
 	private SpriteBatch _spriteBatch;
 	private Texture2D _snakeTexture;
@@ -62,6 +63,8 @@ public class SnakeGame : Game
 		Color[] colorData = { Color.White };
 		snakeTexture.SetData<Color>(colorData);
 		_snakeTexture = snakeTexture;
+
+		font = Content.Load<SpriteFont>("Fonts/File"); // Use the name of your sprite font file here instead of 'Score'.
 	}
 
 	protected override void Update(GameTime gameTime)
@@ -153,8 +156,13 @@ public class SnakeGame : Game
 			_spriteBatch.Draw(_snakeTexture, rect, Color.White);
 		}
 		Rectangle foodrect = new Rectangle(_foodX * _segmentWidth, _foodY * _segmentHeight, _segmentWidth, _segmentHeight);
-		_spriteBatch.Draw(_snakeTexture, foodrect, Color.Red);
+		_spriteBatch.Draw(_snakeTexture, foodrect, Color.Green);
+		if(_alive == false)
+		{
+			_spriteBatch.DrawString(font, "Game Over!", new Vector2(200, 200), Color.Red);
+		}
 		_spriteBatch.End();
+
 
 
 		base.Draw(gameTime);
